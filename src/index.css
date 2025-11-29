@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 180 10% 95%;
+
+    --card: 220 18% 11%;
+    --card-foreground: 180 10% 95%;
+
+    --popover: 220 20% 9%;
+    --popover-foreground: 180 10% 95%;
+
+    --primary: 180 85% 45%;
+    --primary-foreground: 220 20% 8%;
+    --primary-glow: 180 95% 55%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 180 10% 90%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 180 5% 60%;
+
+    --accent: 35 100% 60%;
+    --accent-foreground: 220 20% 10%;
+    --accent-glow: 35 100% 70%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 180 10% 95%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 16%;
+    --ring: 180 85% 45%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(180 85% 45%), hsl(180 95% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(35 100% 60%), hsl(35 100% 70%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 20% 8%), hsl(220 18% 11%));
+    
+    --shadow-glow: 0 0 40px hsl(180 85% 45% / 0.15);
+    --shadow-accent-glow: 0 0 30px hsl(35 100% 60% / 0.15);
+    
+    --sidebar-background: 220 20% 9%;
+    --sidebar-foreground: 180 10% 90%;
+    --sidebar-primary: 180 85% 45%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent-foreground: 180 10% 90%;
+    --sidebar-border: 220 15% 16%;
+    --sidebar-ring: 180 85% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      opacity: 0.5;
+      filter: blur(20px);
+    }
+    50% {
+      opacity: 0.8;
+      filter: blur(25px);
+    }
+  }
+
+  .glow-effect {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+}
